@@ -1,0 +1,15 @@
+[project]
+name = "customer_portal"
+authors = [{ name = "Hazem" }]
+description = "Standalone customer portal for remote Support Hub"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dynamic = ["version"]
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=15.0.0,<16.0.0"
