@@ -1,0 +1,169 @@
+{
+ "name": "Customer Portal Settings",
+ "doctype": "DocType",
+ "module": "Customer Portal",
+ "custom": 0,
+ "engine": "InnoDB",
+ "istable": 0,
+ "issingle": 1,
+ "is_submittable": 0,
+ "track_changes": 0,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "naming_rule": "",
+ "actions": [],
+ "links": [],
+ "states": [],
+ "fields": [
+  {
+   "fieldname": "portal_section",
+   "fieldtype": "Section Break",
+   "label": "Portal"
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enable Portal",
+   "default": "1"
+  },
+  {
+   "fieldname": "portal_title",
+   "fieldtype": "Data",
+   "label": "Portal Title",
+   "default": "Customer Portal"
+  },
+  {
+   "fieldname": "logo",
+   "fieldtype": "Attach Image",
+   "label": "Logo"
+  },
+  {
+   "fieldname": "primary_color",
+   "fieldtype": "Color",
+   "label": "Primary Color",
+   "default": "#2563eb"
+  },
+  {
+   "fieldname": "default_language",
+   "fieldtype": "Select",
+   "label": "Default Language",
+   "options": "en\nar",
+   "default": "en"
+  },
+  {
+   "fieldname": "maintenance_message",
+   "fieldtype": "Small Text",
+   "label": "Maintenance Message"
+  },
+  {
+   "fieldname": "connection_section",
+   "fieldtype": "Section Break",
+   "label": "Remote Support Hub"
+  },
+  {
+   "fieldname": "support_api_url",
+   "fieldtype": "Data",
+   "label": "Support API URL",
+   "description": "Base HTTPS URL of the vendor-side Support Hub site."
+  },
+  {
+   "fieldname": "tenant_id",
+   "fieldtype": "Data",
+   "label": "Tenant ID",
+   "description": "Tenant identifier issued by the Support Hub administrator."
+  },
+  {
+   "fieldname": "shared_secret",
+   "fieldtype": "Password",
+   "label": "Shared Secret",
+   "description": "Used to sign every request. Minimum 32 characters. Rotate via the Support Hub administrator."
+  },
+  {
+   "fieldname": "column_break_connection",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "request_timeout",
+   "fieldtype": "Int",
+   "label": "Request Timeout (seconds)",
+   "default": "20"
+  },
+  {
+   "fieldname": "verify_ssl",
+   "fieldtype": "Check",
+   "label": "Verify TLS Certificate",
+   "default": "1"
+  },
+  {
+   "fieldname": "widget_section",
+   "fieldtype": "Section Break",
+   "label": "Floating Support Widget"
+  },
+  {
+   "fieldname": "widget_enabled",
+   "fieldtype": "Check",
+   "label": "Enable Floating Support Icon",
+   "description": "The support icon stays hidden on the portal until this is enabled.",
+   "default": "0"
+  },
+  {
+   "fieldname": "widget_position",
+   "fieldtype": "Select",
+   "label": "Widget Position",
+   "options": "right\nleft",
+   "default": "right"
+  },
+  {
+   "fieldname": "widget_greeting",
+   "fieldtype": "Small Text",
+   "label": "Greeting Message",
+   "default": "Hello. How can we help you today?"
+  },
+  {
+   "fieldname": "uploads_section",
+   "fieldtype": "Section Break",
+   "label": "Uploads"
+  },
+  {
+   "fieldname": "max_upload_mb",
+   "fieldtype": "Int",
+   "label": "Max Upload Size (MB)",
+   "default": "25"
+  },
+  {
+   "fieldname": "allowed_file_extensions",
+   "fieldtype": "Small Text",
+   "label": "Allowed File Extensions",
+   "default": "pdf,png,jpg,jpeg,webp,docx,xlsx,csv,txt,mp3,m4a,ogg,webm,wav"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "delete": 0,
+   "report": 0,
+   "export": 0,
+   "print": 0,
+   "email": 0,
+   "share": 0,
+   "permlevel": 0
+  },
+  {
+   "role": "Customer Portal Admin",
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "delete": 0,
+   "report": 0,
+   "export": 0,
+   "print": 0,
+   "email": 0,
+   "share": 0,
+   "permlevel": 0
+  }
+ ],
+ "quick_entry": 0
+}
