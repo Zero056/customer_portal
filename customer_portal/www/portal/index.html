@@ -1,0 +1,147 @@
+{% extends "templates/base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block style %}
+<link rel="stylesheet" href="/assets/customer_portal/css/portal.css">
+<style>:root { --cp-primary: {{ primary_color }}; }</style>
+{% endblock %}
+
+{% block content %}
+<div class="cp-app" id="cp-app" dir="{{ 'rtl' if is_rtl else 'ltr' }}" data-lang="{{ lang }}">
+	<a class="cp-skip" href="#cp-main">{{ _("Skip to content") }}</a>
+
+	<aside class="cp-sidebar" id="cp-sidebar" aria-label="{{ _('Portal navigation') }}">
+		<div class="cp-brand">
+			{% if logo %}
+			<img src="{{ logo }}" alt="" class="cp-logo">
+			{% endif %}
+			<span class="cp-brand-name">{{ title }}</span>
+		</div>
+
+		<nav class="cp-nav">
+			<a href="#/dashboard" class="cp-nav-link is-active" data-view="dashboard">{{ _("Dashboard") }}</a>
+			<a href="#/requests" class="cp-nav-link" data-view="requests">{{ _("Requests") }}</a>
+			<a href="#/chat" class="cp-nav-link" data-view="chat">{{ _("Support Chat") }}</a>
+			<a href="#/documents" class="cp-nav-link" data-view="documents">{{ _("Documents") }}</a>
+			<a href="#/notifications" class="cp-nav-link" data-view="notifications">
+				{{ _("Notifications") }}
+				<span class="cp-badge" id="cp-unread" hidden>0</span>
+			</a>
+			<a href="#/profile" class="cp-nav-link" data-view="profile">{{ _("Profile") }}</a>
+			{% if can_manage %}
+			<a href="/portal/settings" class="cp-nav-link">{{ _("Settings") }}</a>
+			{% endif %}
+		</nav>
+
+		<div class="cp-sidebar-footer">
+			<span class="cp-user" id="cp-user">{{ user }}</span>
+			<a href="/api/method/logout" class="cp-logout">{{ _("Log out") }}</a>
+		</div>
+	</aside>
+
+	<div class="cp-shell">
+		<header class="cp-topbar">
+			<button class="cp-icon-btn" id="cp-menu" type="button" aria-label="{{ _('Open navigation') }}" aria-expanded="false" aria-controls="cp-sidebar">
+				<span aria-hidden="true">☰</span>
+			</button>
+			<h1 class="cp-page-title" id="cp-page-title">{{ _("Dashboard") }}</h1>
+			<a class="cp-icon-btn" href="#/notifications" aria-label="{{ _('Notifications') }}">
+				<span aria-hidden="true">🔔</span>
+				<span class="cp-dot" id="cp-dot" hidden></span>
+			</a>
+		</header>
+
+		<main class="cp-main" id="cp-main" tabindex="-1">
+			{% if not portal_enabled %}
+			<div class="cp-state cp-state--error" role="alert">
+				<h2>{{ _("Portal is disabled") }}</h2>
+				<p>{{ maintenance_message or _("Please contact your administrator.") }}</p>
+			</div>
+			{% elif setup_required %}
+			<div class="cp-state cp-state--error" role="alert">
+				<h2>{{ _("Portal is not configured") }}</h2>
+				<p>{{ _("Ask your administrator to configure the remote Support Hub connection.") }}</p>
+			</div>
+			{% else %}
+			<div class="cp-loading" id="cp-loading" aria-live="polite">
+				<div class="cp-skeleton cp-skeleton--title"></div>
+				<div class="cp-cards">
+					<div class="cp-skeleton cp-skeleton--card"></div>
+					<div class="cp-skeleton cp-skeleton--card"></div>
+					<div class="cp-skeleton cp-skeleton--card"></div>
+				</div>
+			</div>
+
+			<div class="cp-alert" id="cp-alert" role="alert" hidden></div>
+
+			<section class="cp-view" id="cp-view" hidden>
+				<div class="cp-welcome">
+					<h2 id="cp-welcome-title">{{ _("Welcome") }}</h2>
+					<p class="cp-muted" id="cp-welcome-sub"></p>
+				</div>
+
+				<div class="cp-cards" id="cp-cards">
+					<article class="cp-card">
+						<span class="cp-card-label">{{ _("Open requests") }}</span>
+						<strong class="cp-card-value" id="cp-stat-open">—</strong>
+					</article>
+					<article class="cp-card">
+						<span class="cp-card-label">{{ _("Awaiting you") }}</span>
+						<strong class="cp-card-value" id="cp-stat-waiting">—</strong>
+					</article>
+					<article class="cp-card">
+						<span class="cp-card-label">{{ _("Unread messages") }}</span>
+						<strong class="cp-card-value" id="cp-stat-unread">—</strong>
+					</article>
+				</div>
+
+				<div class="cp-placeholder" id="cp-placeholder">
+					<p>{{ _("Your recent activity will appear here.") }}</p>
+				</div>
+			</section>
+			{% endif %}
+		</main>
+	</div>
+
+	{% if widget_enabled %}
+	<button class="cp-widget cp-widget--{{ widget_position }}" id="cp-widget" type="button"
+		aria-label="{{ _('Open support chat') }}" aria-expanded="false" aria-controls="cp-widget-panel">
+		<span aria-hidden="true">💬</span>
+		<span class="cp-dot" id="cp-widget-dot" hidden></span>
+	</button>
+
+	<div class="cp-widget-panel cp-widget-panel--{{ widget_position }}" id="cp-widget-panel" hidden
+		role="dialog" aria-modal="false" aria-labelledby="cp-widget-title">
+		<header class="cp-widget-header">
+			<strong id="cp-widget-title">{{ _("Support") }}</strong>
+			<button class="cp-icon-btn" id="cp-widget-close" type="button" aria-label="{{ _('Close chat') }}">×</button>
+		</header>
+		<div class="cp-widget-body" id="cp-widget-body" aria-live="polite">
+			<p class="cp-muted">{{ widget_greeting }}</p>
+		</div>
+		<div class="cp-widget-footer">
+			<button class="cp-btn cp-btn--primary" id="cp-talk-human" type="button">{{ _("Talk to a human agent") }}</button>
+		</div>
+	</div>
+	{% endif %}
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+window.cp_config = {
+	api: "/api/method/customer_portal.api.proxy.call",
+	lang: "{{ lang }}",
+	isRtl: {{ 'true' if is_rtl else 'false' }},
+	maxUploadMb: {{ max_upload_mb }},
+	allowedExtensions: {{ allowed_file_extensions | tojson }},
+	widgetEnabled: {{ 'true' if widget_enabled else 'false' }}
+};
+</script>
+<script>frappe.csrf_token = "{{ csrf_token|e }}";</script>
+<script src="/assets/customer_portal/js/portal.js"></script>
+{% endblock %}

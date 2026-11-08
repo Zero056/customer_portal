@@ -1,0 +1,128 @@
+{% extends "templates/base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block style %}
+<link rel="stylesheet" href="/assets/customer_portal/css/portal.css">
+{% endblock %}
+
+{% block content %}
+<div class="cp-app cp-app--single" dir="{{ 'rtl' if is_rtl else 'ltr' }}" data-lang="{{ lang }}">
+	<main class="cp-main cp-settings" tabindex="-1">
+		<div class="cp-settings-head">
+			<div>
+				<p class="cp-eyebrow">{{ portal_title }}</p>
+				<h1>{{ _("Portal Settings") }}</h1>
+				<p class="cp-muted">{{ _("Control the customer experience and the remote support connection.") }}</p>
+			</div>
+			<a class="cp-btn" href="/portal">{{ _("Back to portal") }}</a>
+		</div>
+
+		<div class="cp-alert" id="cp-settings-alert" role="alert" hidden></div>
+
+		<form id="cp-settings-form" class="cp-form" autocomplete="off">
+			<section class="cp-form-section">
+				<h2>{{ _("Support icon") }}</h2>
+				<p class="cp-muted">{{ _("The support icon is hidden on the portal until you enable it here.") }}</p>
+				<p class="cp-hint">{{ _("Customers can open a conversation after the remote connection below is configured.") }}</p>
+				<label class="cp-switch">
+					<input type="checkbox" name="widget_enabled" id="widget_enabled">
+					<span>{{ _("Show the floating support icon") }}</span>
+				</label>
+				<div class="cp-field-row">
+					<label class="cp-field">
+						<span>{{ _("Position") }}</span>
+						<select name="widget_position" id="widget_position">
+							<option value="right">{{ _("Right") }}</option>
+							<option value="left">{{ _("Left") }}</option>
+						</select>
+					</label>
+					<label class="cp-field">
+						<span>{{ _("Greeting") }}</span>
+						<input type="text" name="widget_greeting" id="widget_greeting" maxlength="200">
+					</label>
+				</div>
+			</section>
+
+			<section class="cp-form-section">
+				<h2>{{ _("Branding") }}</h2>
+				<div class="cp-field-row">
+					<label class="cp-field">
+						<span>{{ _("Portal title") }}</span>
+						<input type="text" name="portal_title" id="portal_title" maxlength="140">
+					</label>
+					<label class="cp-field">
+						<span>{{ _("Primary color") }}</span>
+						<input type="color" name="primary_color" id="primary_color">
+					</label>
+					<label class="cp-field">
+						<span>{{ _("Language") }}</span>
+						<select name="default_language" id="default_language">
+							<option value="en">English</option>
+							<option value="ar">العربية</option>
+						</select>
+					</label>
+				</div>
+				<label class="cp-field">
+					<span>{{ _("Maintenance message") }}</span>
+					<textarea name="maintenance_message" id="maintenance_message" rows="2"></textarea>
+				</label>
+			</section>
+
+			<section class="cp-form-section">
+				<h2>{{ _("Remote Support Hub") }}</h2>
+				<p class="cp-muted">{{ _("The tenant secret is write-only. Leave it blank to keep the current secret.") }}</p>
+				<label class="cp-field">
+					<span>{{ _("Support API URL") }}</span>
+					<input type="url" name="support_api_url" id="support_api_url" placeholder="https://support.example.com">
+				</label>
+				<div class="cp-field-row">
+					<label class="cp-field">
+						<span>{{ _("Tenant ID") }}</span>
+						<input type="text" name="tenant_id" id="tenant_id" maxlength="41">
+					</label>
+					<label class="cp-field">
+						<span>{{ _("Shared secret") }}</span>
+						<input type="password" name="shared_secret" id="shared_secret" autocomplete="new-password" minlength="32">
+						<small id="cp-secret-state" class="cp-hint"></small>
+					</label>
+				</div>
+				<div class="cp-field-row">
+					<label class="cp-field">
+						<span>{{ _("Request timeout (seconds)") }}</span>
+						<input type="number" name="request_timeout" id="request_timeout" min="5" max="120">
+					</label>
+					<label class="cp-field">
+						<span>{{ _("Max upload (MB)") }}</span>
+						<input type="number" name="max_upload_mb" id="max_upload_mb" min="1" max="100">
+					</label>
+					<label class="cp-switch cp-switch--inline">
+						<input type="checkbox" name="verify_ssl" id="verify_ssl">
+						<span>{{ _("Verify TLS certificate") }}</span>
+					</label>
+				</div>
+			</section>
+
+			<section class="cp-form-section">
+				<h2>{{ _("Availability") }}</h2>
+				<label class="cp-switch">
+					<input type="checkbox" name="enabled" id="enabled">
+					<span>{{ _("Enable the customer portal") }}</span>
+				</label>
+			</section>
+
+			<div class="cp-form-actions">
+				<button type="submit" class="cp-btn cp-btn--primary" id="cp-save">{{ _("Save settings") }}</button>
+				<span class="cp-hint" id="cp-save-state" aria-live="polite"></span>
+			</div>
+		</form>
+	</main>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>frappe.csrf_token = "{{ csrf_token|e }}";</script>
+<script src="/assets/customer_portal/js/settings.js"></script>
+{% endblock %}
