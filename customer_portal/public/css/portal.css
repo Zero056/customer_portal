@@ -1,0 +1,247 @@
+/* Customer Portal — layout and tokens. Logical properties keep LTR/RTL aligned. */
+
+:root {
+	--cp-primary: #2563eb;
+	--cp-bg: #f6f7fb;
+	--cp-surface: #ffffff;
+	--cp-text: #111827;
+	--cp-muted: #6b7280;
+	--cp-border: #e5e7eb;
+	--cp-radius: 12px;
+	--cp-shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; background: var(--cp-bg); color: var(--cp-text); }
+
+.cp-app {
+	display: grid;
+	grid-template-columns: 248px minmax(0, 1fr);
+	min-height: 100vh;
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
+}
+
+.cp-skip {
+	position: absolute;
+	inset-block-start: -100px;
+	inset-inline-start: 12px;
+	background: var(--cp-primary);
+	color: #fff;
+	padding: 8px 12px;
+	border-radius: 8px;
+	z-index: 50;
+}
+.cp-skip:focus { inset-block-start: 12px; }
+
+.cp-sidebar {
+	background: var(--cp-surface);
+	border-inline-end: 1px solid var(--cp-border);
+	padding: 20px 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+
+.cp-brand { display: flex; align-items: center; gap: 10px; padding-inline: 8px; }
+.cp-logo { width: 32px; height: 32px; object-fit: contain; }
+.cp-brand-name { font-weight: 700; font-size: 1rem; }
+
+.cp-nav { display: flex; flex-direction: column; gap: 4px; }
+.cp-nav-link {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 10px 12px;
+	border-radius: 8px;
+	color: var(--cp-text);
+	text-decoration: none;
+	font-size: 0.95rem;
+}
+.cp-nav-link:hover { background: #f3f4f6; }
+.cp-nav-link.is-active { background: color-mix(in srgb, var(--cp-primary) 12%, #fff); color: var(--cp-primary); font-weight: 600; }
+
+.cp-badge {
+	min-width: 20px;
+	padding: 1px 6px;
+	border-radius: 999px;
+	background: var(--cp-primary);
+	color: #fff;
+	font-size: 0.75rem;
+	text-align: center;
+}
+
+.cp-sidebar-footer {
+	margin-block-start: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	font-size: 0.85rem;
+	color: var(--cp-muted);
+	padding-inline: 8px;
+	overflow-wrap: anywhere;
+}
+.cp-logout { color: var(--cp-primary); text-decoration: none; }
+
+.cp-shell { display: flex; flex-direction: column; min-width: 0; }
+
+.cp-topbar {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 14px 24px;
+	background: var(--cp-surface);
+	border-block-end: 1px solid var(--cp-border);
+	position: sticky;
+	inset-block-start: 0;
+	z-index: 10;
+}
+.cp-page-title { font-size: 1.05rem; margin: 0; flex: 1; }
+
+.cp-icon-btn {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	border: 1px solid var(--cp-border);
+	border-radius: 8px;
+	background: var(--cp-surface);
+	cursor: pointer;
+	font-size: 1rem;
+}
+
+.cp-dot {
+	position: absolute;
+	inset-block-start: 6px;
+	inset-inline-end: 6px;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #ef4444;
+}
+
+.cp-main { padding: 24px; max-width: 1120px; width: 100%; margin-inline: auto; }
+.cp-welcome h2 { margin: 0 0 4px; font-size: 1.4rem; }
+.cp-muted { color: var(--cp-muted); margin: 0; }
+
+.cp-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 16px;
+	margin-block: 20px;
+}
+.cp-card {
+	background: var(--cp-surface);
+	border: 1px solid var(--cp-border);
+	border-radius: var(--cp-radius);
+	padding: 18px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.cp-card-label { color: var(--cp-muted); font-size: 0.85rem; }
+.cp-card-value { font-size: 1.8rem; line-height: 1; }
+
+.cp-placeholder {
+	background: var(--cp-surface);
+	border: 1px dashed var(--cp-border);
+	border-radius: var(--cp-radius);
+	padding: 28px;
+	color: var(--cp-muted);
+	text-align: center;
+}
+
+.cp-alert {
+	margin-block-end: 16px;
+	padding: 12px 14px;
+	border-radius: 10px;
+	background: #fef2f2;
+	border: 1px solid #fecaca;
+	color: #991b1b;
+}
+
+.cp-state { padding: 32px; background: var(--cp-surface); border-radius: var(--cp-radius); border: 1px solid var(--cp-border); }
+.cp-state h2 { margin-block-start: 0; }
+
+.cp-loading { display: block; }
+.cp-skeleton {
+	background: linear-gradient(90deg, #eceef3, #f7f8fa, #eceef3);
+	background-size: 200% 100%;
+	animation: cp-shimmer 1.2s linear infinite;
+	border-radius: 10px;
+}
+.cp-skeleton--title { height: 28px; width: 220px; margin-block-end: 20px; }
+.cp-skeleton--card { height: 96px; }
+@keyframes cp-shimmer { to { background-position: -200% 0; } }
+
+.cp-btn {
+	border: 1px solid var(--cp-border);
+	background: var(--cp-surface);
+	border-radius: 8px;
+	padding: 9px 14px;
+	cursor: pointer;
+	font: inherit;
+}
+.cp-btn--primary { background: var(--cp-primary); border-color: var(--cp-primary); color: #fff; }
+
+.cp-widget {
+	position: fixed;
+	inset-block-end: 20px;
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	border: 0;
+	background: var(--cp-primary);
+	color: #fff;
+	font-size: 1.35rem;
+	cursor: pointer;
+	box-shadow: var(--cp-shadow);
+	z-index: 40;
+}
+.cp-widget--right { inset-inline-end: 20px; }
+.cp-widget--left { inset-inline-start: 20px; }
+
+.cp-widget-panel {
+	position: fixed;
+	inset-block-end: 88px;
+	width: min(380px, calc(100vw - 24px));
+	max-height: min(560px, calc(100vh - 120px));
+	background: var(--cp-surface);
+	border: 1px solid var(--cp-border);
+	border-radius: 16px;
+	box-shadow: var(--cp-shadow);
+	display: flex;
+	flex-direction: column;
+	z-index: 41;
+	overflow: hidden;
+}
+.cp-widget-panel--right { inset-inline-end: 20px; }
+.cp-widget-panel--left { inset-inline-start: 20px; }
+.cp-widget-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-block-end: 1px solid var(--cp-border); }
+.cp-widget-body { padding: 14px; overflow-y: auto; flex: 1; }
+.cp-widget-footer { padding: 12px 14px; border-block-start: 1px solid var(--cp-border); }
+
+@media (max-width: 820px) {
+	.cp-app { grid-template-columns: 1fr; }
+	.cp-sidebar {
+		position: fixed;
+		inset-block: 0;
+		inset-inline-start: 0;
+		width: 260px;
+		transform: translateX(-100%);
+		transition: transform 0.18s ease;
+		z-index: 45;
+		box-shadow: var(--cp-shadow);
+	}
+	[dir="rtl"] .cp-sidebar { transform: translateX(100%); }
+	.cp-sidebar.is-open { transform: translateX(0); }
+	.cp-main { padding: 18px 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cp-skeleton { animation: none; }
+	.cp-sidebar { transition: none; }
+}
