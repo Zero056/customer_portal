@@ -1,19 +1,31 @@
 {
- "name": "Customer Portal Settings",
- "doctype": "DocType",
- "module": "Customer Portal",
- "custom": 0,
- "engine": "InnoDB",
- "istable": 0,
- "issingle": 1,
- "is_submittable": 0,
- "track_changes": 0,
- "sort_field": "modified",
- "sort_order": "DESC",
- "naming_rule": "",
  "actions": [],
- "links": [],
- "states": [],
+ "creation": "2026-11-10 10:51:56.448429",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "portal_section",
+  "enabled",
+  "portal_title",
+  "logo",
+  "primary_color",
+  "default_language",
+  "maintenance_message",
+  "connection_section",
+  "support_api_url",
+  "tenant_id",
+  "shared_secret",
+  "column_break_connection",
+  "request_timeout",
+  "verify_ssl",
+  "widget_section",
+  "widget_enabled",
+  "widget_position",
+  "widget_greeting",
+  "uploads_section",
+  "max_upload_mb",
+  "allowed_file_extensions"
+ ],
  "fields": [
   {
    "fieldname": "portal_section",
@@ -21,16 +33,16 @@
    "label": "Portal"
   },
   {
+   "default": "1",
    "fieldname": "enabled",
    "fieldtype": "Check",
-   "label": "Enable Portal",
-   "default": "1"
+   "label": "Enable Portal"
   },
   {
+   "default": "Customer Portal",
    "fieldname": "portal_title",
    "fieldtype": "Data",
-   "label": "Portal Title",
-   "default": "Customer Portal"
+   "label": "Portal Title"
   },
   {
    "fieldname": "logo",
@@ -38,17 +50,17 @@
    "label": "Logo"
   },
   {
+   "default": "#2563eb",
    "fieldname": "primary_color",
    "fieldtype": "Color",
-   "label": "Primary Color",
-   "default": "#2563eb"
+   "label": "Primary Color"
   },
   {
+   "default": "en",
    "fieldname": "default_language",
    "fieldtype": "Select",
    "label": "Default Language",
-   "options": "en\nar",
-   "default": "en"
+   "options": "en\nar"
   },
   {
    "fieldname": "maintenance_message",
@@ -61,38 +73,38 @@
    "label": "Remote Support Hub"
   },
   {
+   "description": "Base HTTPS URL of the vendor-side Support Hub site.",
    "fieldname": "support_api_url",
    "fieldtype": "Data",
-   "label": "Support API URL",
-   "description": "Base HTTPS URL of the vendor-side Support Hub site."
+   "label": "Support API URL"
   },
   {
+   "description": "Tenant identifier issued by the Support Hub administrator.",
    "fieldname": "tenant_id",
    "fieldtype": "Data",
-   "label": "Tenant ID",
-   "description": "Tenant identifier issued by the Support Hub administrator."
+   "label": "Tenant ID"
   },
   {
+   "description": "Used to sign every request. Minimum 32 characters. Rotate via the Support Hub administrator.",
    "fieldname": "shared_secret",
    "fieldtype": "Password",
-   "label": "Shared Secret",
-   "description": "Used to sign every request. Minimum 32 characters. Rotate via the Support Hub administrator."
+   "label": "Shared Secret"
   },
   {
    "fieldname": "column_break_connection",
    "fieldtype": "Column Break"
   },
   {
+   "default": "20",
    "fieldname": "request_timeout",
    "fieldtype": "Int",
-   "label": "Request Timeout (seconds)",
-   "default": "20"
+   "label": "Request Timeout (seconds)"
   },
   {
+   "default": "1",
    "fieldname": "verify_ssl",
    "fieldtype": "Check",
-   "label": "Verify TLS Certificate",
-   "default": "1"
+   "label": "Verify TLS Certificate"
   },
   {
    "fieldname": "widget_section",
@@ -100,24 +112,24 @@
    "label": "Floating Support Widget"
   },
   {
+   "default": "0",
+   "description": "The support icon stays hidden on the portal until this is enabled.",
    "fieldname": "widget_enabled",
    "fieldtype": "Check",
-   "label": "Enable Floating Support Icon",
-   "description": "The support icon stays hidden on the portal until this is enabled.",
-   "default": "0"
+   "label": "Enable Floating Support Icon"
   },
   {
+   "default": "right",
    "fieldname": "widget_position",
    "fieldtype": "Select",
    "label": "Widget Position",
-   "options": "right\nleft",
-   "default": "right"
+   "options": "right\nleft"
   },
   {
+   "default": "Hello. How can we help you today?",
    "fieldname": "widget_greeting",
    "fieldtype": "Small Text",
-   "label": "Greeting Message",
-   "default": "Hello. How can we help you today?"
+   "label": "Greeting Message"
   },
   {
    "fieldname": "uploads_section",
@@ -125,45 +137,40 @@
    "label": "Uploads"
   },
   {
+   "default": "25",
    "fieldname": "max_upload_mb",
    "fieldtype": "Int",
-   "label": "Max Upload Size (MB)",
-   "default": "25"
+   "label": "Max Upload Size (MB)"
   },
   {
+   "default": "pdf,png,jpg,jpeg,webp,docx,xlsx,csv,txt,mp3,m4a,ogg,webm,wav",
    "fieldname": "allowed_file_extensions",
    "fieldtype": "Small Text",
-   "label": "Allowed File Extensions",
-   "default": "pdf,png,jpg,jpeg,webp,docx,xlsx,csv,txt,mp3,m4a,ogg,webm,wav"
+   "label": "Allowed File Extensions"
   }
  ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-10 10:51:56.448429",
+ "modified_by": "Administrator",
+ "module": "Customer Portal",
+ "name": "Customer Portal Settings",
+ "owner": "Administrator",
  "permissions": [
   {
-   "role": "System Manager",
    "read": 1,
-   "write": 1,
-   "create": 0,
-   "delete": 0,
-   "report": 0,
-   "export": 0,
-   "print": 0,
-   "email": 0,
-   "share": 0,
-   "permlevel": 0
+   "role": "System Manager",
+   "write": 1
   },
   {
-   "role": "Customer Portal Admin",
    "read": 1,
-   "write": 1,
-   "create": 0,
-   "delete": 0,
-   "report": 0,
-   "export": 0,
-   "print": 0,
-   "email": 0,
-   "share": 0,
-   "permlevel": 0
+   "role": "Customer Portal Admin",
+   "write": 1
   }
  ],
- "quick_entry": 0
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
 }

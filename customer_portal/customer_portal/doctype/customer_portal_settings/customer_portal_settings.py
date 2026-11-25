@@ -1,4 +1,5 @@
 import re
+from urllib.parse import urlparse
 
 import frappe
 from frappe import _
@@ -31,7 +32,9 @@ class CustomerPortalSettings(Document):
 		if url and not (url.startswith("https://") or url.startswith("http://")):
 			frappe.throw(_("Support API URL must be an absolute HTTP(S) URL."))
 
-		if url and not url.startswith("https://") and not frappe.conf.developer_mode:
+		# Plain HTTP to this same machine never crosses a network, so it is safe for local testing.
+		local = urlparse(url).hostname in ("127.0.0.1", "localhost")
+		if url and not url.startswith("https://") and not (local or frappe.conf.developer_mode):
 			frappe.throw(_("Support API URL must use HTTPS outside developer mode."))
 
 		if self.tenant_id and not TENANT_RE.match(self.tenant_id):
