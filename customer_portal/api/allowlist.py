@@ -19,6 +19,8 @@ ALLOWED_METHODS = frozenset(
 		"cancel_request",
 		"list_requests",
 		"get_request",
+		"poll_request",
+		"request_call",
 		"reply_to_request",
 		"start_conversation",
 		"get_conversation",
