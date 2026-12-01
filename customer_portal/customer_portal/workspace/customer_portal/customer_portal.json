@@ -1,0 +1,68 @@
+{
+ "doctype": "Workspace",
+ "name": "Customer Portal",
+ "label": "Customer Portal",
+ "title": "Customer Portal",
+ "module": "Customer Portal",
+ "icon": "users",
+ "public": 1,
+ "is_hidden": 0,
+ "for_user": "",
+ "parent_page": "",
+ "content": "[{\"id\": \"h1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Support for customers</b></span>\", \"col\": 12}}, {\"id\": \"s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My requests\", \"col\": 3}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New request\", \"col\": 3}}, {\"id\": \"s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Open portal\", \"col\": 3}}, {\"id\": \"s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Portal settings\", \"col\": 3}}, {\"id\": \"showto\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"How to use\", \"col\": 3}}]",
+ "shortcuts": [
+  {
+   "label": "My requests",
+   "type": "URL",
+   "url": "/portal#/requests",
+   "color": "Blue"
+  },
+  {
+   "label": "New request",
+   "type": "URL",
+   "url": "/portal#/new-request",
+   "color": "Green"
+  },
+  {
+   "label": "Open portal",
+   "type": "URL",
+   "url": "/portal",
+   "color": "Blue"
+  },
+  {
+   "label": "Portal settings",
+   "type": "URL",
+   "url": "/portal/settings",
+   "color": "Grey"
+  },
+  {
+   "label": "How to use",
+   "type": "URL",
+   "url": "/portal/guide",
+   "color": "Grey"
+  }
+ ],
+ "links": [],
+ "roles": [
+  {
+   "role": "Customer"
+  },
+  {
+   "role": "Customer Portal Admin"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "charts": [],
+ "number_cards": [],
+ "quick_lists": [],
+ "custom_blocks": [],
+ "creation": "2026-12-10 16:00:00.000000",
+ "modified": "2026-12-10 23:55:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "docstatus": 0,
+ "idx": 0,
+ "sequence_id": 50
+}
