@@ -6,6 +6,7 @@
 
 {% block style %}
 <link rel="stylesheet" href="/assets/customer_portal/css/portal.css">
+<link rel="stylesheet" href="/assets/customer_portal/css/zero.css?v=6">
 {% endblock %}
 
 {% block content %}
@@ -115,6 +116,7 @@
 
 			<div class="cp-form-actions">
 				<button type="submit" class="cp-btn cp-btn--primary" id="cp-save">{{ _("Save settings") }}</button>
+				<button type="button" class="cp-btn" id="cp-test">{{ _("Test connection") }}</button>
 				<span class="cp-hint" id="cp-save-state" aria-live="polite"></span>
 			</div>
 		</form>

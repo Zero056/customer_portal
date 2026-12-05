@@ -6,8 +6,9 @@
 {% block footer %}{% endblock %}
 
 {% block style %}
-<link rel="stylesheet" href="/assets/customer_portal/css/portal.css">
+<link rel="stylesheet" href="/assets/customer_portal/css/portal.css?v=31">
 <style>:root { --cp-primary: {{ primary_color }}; }</style>
+<link rel="stylesheet" href="/assets/customer_portal/css/zero.css?v=6">
 {% endblock %}
 
 {% block content %}
@@ -25,6 +26,7 @@
 		<nav class="cp-nav">
 			<a href="#/dashboard" class="cp-nav-link is-active" data-view="dashboard">{{ _("Dashboard") }}</a>
 			<a href="#/requests" class="cp-nav-link" data-view="requests">{{ _("Requests") }}</a>
+			<a href="#/new-request" class="cp-nav-link" data-view="new-request">{{ _("New request") }}</a>
 			<a href="#/chat" class="cp-nav-link" data-view="chat">{{ _("Support Chat") }}</a>
 			<a href="#/documents" class="cp-nav-link" data-view="documents">{{ _("Documents") }}</a>
 			<a href="#/notifications" class="cp-nav-link" data-view="notifications">
@@ -32,6 +34,7 @@
 				<span class="cp-badge" id="cp-unread" hidden>0</span>
 			</a>
 			<a href="#/profile" class="cp-nav-link" data-view="profile">{{ _("Profile") }}</a>
+			<a href="/portal/guide" class="cp-nav-link">{{ _("How to use") }}</a>
 			{% if can_manage %}
 			<a href="/portal/settings" class="cp-nav-link">{{ _("Settings") }}</a>
 			{% endif %}
@@ -49,7 +52,7 @@
 				<span aria-hidden="true">☰</span>
 			</button>
 			<h1 class="cp-page-title" id="cp-page-title">{{ _("Dashboard") }}</h1>
-			<a class="cp-icon-btn" href="#/notifications" aria-label="{{ _('Notifications') }}">
+			<a class="cp-icon-btn cp-topbar-bell" href="#/notifications" aria-label="{{ _('Notifications') }}">
 				<span aria-hidden="true">🔔</span>
 				<span class="cp-dot" id="cp-dot" hidden></span>
 			</a>
@@ -67,41 +70,10 @@
 				<p>{{ _("Ask your administrator to configure the remote Support Hub connection.") }}</p>
 			</div>
 			{% else %}
-			<div class="cp-loading" id="cp-loading" aria-live="polite">
-				<div class="cp-skeleton cp-skeleton--title"></div>
-				<div class="cp-cards">
-					<div class="cp-skeleton cp-skeleton--card"></div>
-					<div class="cp-skeleton cp-skeleton--card"></div>
-					<div class="cp-skeleton cp-skeleton--card"></div>
-				</div>
-			</div>
-
 			<div class="cp-alert" id="cp-alert" role="alert" hidden></div>
-
-			<section class="cp-view" id="cp-view" hidden>
-				<div class="cp-welcome">
-					<h2 id="cp-welcome-title">{{ _("Welcome") }}</h2>
-					<p class="cp-muted" id="cp-welcome-sub"></p>
-				</div>
-
-				<div class="cp-cards" id="cp-cards">
-					<article class="cp-card">
-						<span class="cp-card-label">{{ _("Open requests") }}</span>
-						<strong class="cp-card-value" id="cp-stat-open">—</strong>
-					</article>
-					<article class="cp-card">
-						<span class="cp-card-label">{{ _("Awaiting you") }}</span>
-						<strong class="cp-card-value" id="cp-stat-waiting">—</strong>
-					</article>
-					<article class="cp-card">
-						<span class="cp-card-label">{{ _("Unread messages") }}</span>
-						<strong class="cp-card-value" id="cp-stat-unread">—</strong>
-					</article>
-				</div>
-
-				<div class="cp-placeholder" id="cp-placeholder">
-					<p>{{ _("Your recent activity will appear here.") }}</p>
-				</div>
+			<div class="cp-notice" id="cp-notice" role="status" hidden></div>
+			<section class="cp-view" id="cp-view" aria-live="polite" aria-busy="true">
+				<p class="cp-muted">{{ _("Loading…") }}</p>
 			</section>
 			{% endif %}
 		</main>
@@ -124,6 +96,7 @@
 			<p class="cp-muted">{{ widget_greeting }}</p>
 		</div>
 		<div class="cp-widget-footer">
+			<a class="cp-btn" href="#/chat" id="cp-widget-chat">{{ _("Open chat") }}</a>
 			<button class="cp-btn cp-btn--primary" id="cp-talk-human" type="button">{{ _("Talk to a human agent") }}</button>
 		</div>
 	</div>
@@ -134,8 +107,9 @@
 {% block script %}
 <script>
 window.cp_config = {
-	api: "/api/method/customer_portal.api.proxy.call",
+	api: "customer_portal.api.proxy.call",
 	lang: "{{ lang }}",
+	ready: {{ 'true' if portal_enabled and not setup_required else 'false' }},
 	isRtl: {{ 'true' if is_rtl else 'false' }},
 	maxUploadMb: {{ max_upload_mb }},
 	allowedExtensions: {{ allowed_file_extensions | tojson }},
@@ -143,5 +117,5 @@ window.cp_config = {
 };
 </script>
 <script>frappe.csrf_token = "{{ csrf_token|e }}";</script>
-<script src="/assets/customer_portal/js/portal.js"></script>
+<script src="/assets/customer_portal/js/portal.js?v=82"></script>
 {% endblock %}

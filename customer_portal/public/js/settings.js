@@ -125,8 +125,25 @@
 			});
 	}
 
+	// Tests the saved settings, not unsaved edits in the form.
+	function testConnection() {
+		var state = byId("cp-save-state");
+		showAlert("");
+		if (state) state.textContent = "Testing…";
+		call("customer_portal.api.proxy.call", { method: "ping", payload: {} }, "POST")
+			.then(function () {
+				if (state) state.textContent = "Connection works.";
+			})
+			.catch(function (err) {
+				showAlert(err.message);
+				if (state) state.textContent = "";
+			});
+	}
+
 	function boot() {
 		load();
+		var test = byId("cp-test");
+		if (test) test.addEventListener("click", testConnection);
 		var form = byId("cp-settings-form");
 		if (form) form.addEventListener("submit", save);
 	}

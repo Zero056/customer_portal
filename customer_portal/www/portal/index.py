@@ -3,6 +3,7 @@ from frappe import _
 
 
 def get_context(context):
+	context.favicon = "/assets/customer_portal/images/favicon.png?v=3"
 	if frappe.session.user == "Guest":
 		frappe.local.flags.redirect_location = "/login?redirect-to=/portal"
 		raise frappe.Redirect
@@ -25,7 +26,7 @@ def get_context(context):
 	context.logo = settings.logo
 	context.primary_color = settings.primary_color or "#2563eb"
 	context.default_language = settings.default_language or "en"
-	context.max_upload_mb = int(settings.max_upload_mb or 25)
+	context.max_upload_mb = min(int(settings.max_upload_mb or 10), 10)  # Support Hub's limit
 	context.allowed_file_extensions = settings.allowed_file_extensions or ""
 	context.can_manage = bool(
 		set(frappe.get_roles()) & {"System Manager", "Customer Portal Admin"}
