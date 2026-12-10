@@ -1,11 +1,13 @@
 import frappe
+
+from customer_portal.brand import tab_icon
 from frappe import _
 
 ADMIN_ROLES = {"System Manager", "Customer Portal Admin"}
 
 
 def get_context(context):
-	context.favicon = "/assets/customer_portal/images/favicon.png?v=3"
+	context.favicon = tab_icon()
 	if frappe.session.user == "Guest":
 		frappe.local.flags.redirect_location = "/login?redirect-to=/portal/settings"
 		raise frappe.Redirect

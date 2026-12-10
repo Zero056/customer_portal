@@ -15,3 +15,6 @@ before_install = "customer_portal.install.before_install"
 # Portal pages are plain website pages under www/portal/. No Desk bundle is loaded.
 # Keep the website surface limited to this app's routes.
 website_route_rules = []
+
+# Logo chosen in Customer Portal Settings.
+doc_events = {"Customer Portal Settings": {"validate": "customer_portal.brand.check_logo_files"}}

@@ -24,7 +24,12 @@
   "widget_greeting",
   "uploads_section",
   "max_upload_mb",
-  "allowed_file_extensions"
+  "allowed_file_extensions",
+  "logo_section",
+  "brand_logo_light",
+  "brand_logo_dark",
+  "brand_logo_hidden",
+  "brand_tab_icon"
  ],
  "fields": [
   {
@@ -147,11 +152,39 @@
    "fieldname": "allowed_file_extensions",
    "fieldtype": "Small Text",
    "label": "Allowed File Extensions"
+  },
+  {
+   "fieldname": "logo_section",
+   "fieldtype": "Section Break",
+   "label": "Logo",
+   "description": "Upload your own logo, or hide it. Upload files as public (untick Private)."
+  },
+  {
+   "fieldname": "brand_logo_light",
+   "fieldtype": "Attach Image",
+   "label": "Logo for light backgrounds"
+  },
+  {
+   "fieldname": "brand_logo_dark",
+   "fieldtype": "Attach Image",
+   "label": "Logo for dark backgrounds",
+   "description": "Leave one empty to use the other in both places."
+  },
+  {
+   "fieldname": "brand_logo_hidden",
+   "fieldtype": "Check",
+   "label": "Hide the logo",
+   "default": "0"
+  },
+  {
+   "fieldname": "brand_tab_icon",
+   "fieldtype": "Attach Image",
+   "label": "Browser tab icon"
   }
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-11-10 10:51:56.448429",
+ "modified": "2026-12-10 18:00:00.000000",
  "modified_by": "Administrator",
  "module": "Customer Portal",
  "name": "Customer Portal Settings",
