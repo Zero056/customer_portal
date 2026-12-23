@@ -1,0 +1,83 @@
+{
+ "actions": [],
+ "creation": "2026-12-13 10:00:00.000000",
+ "modified": "2026-12-13 10:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "engine": "InnoDB",
+ "doctype": "DocType",
+ "module": "Customer Portal",
+ "links": [],
+ "states": [],
+ "name": "Portal Customer",
+ "autoname": "field:customer_name",
+ "track_changes": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "field_order": [
+  "customer_name",
+  "enabled",
+  "users_section",
+  "users",
+  "categories_section",
+  "categories"
+ ],
+ "fields": [
+  {
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "label": "Customer Name",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "users_section",
+   "fieldtype": "Section Break",
+   "label": "Users who can open tickets"
+  },
+  {
+   "fieldname": "users",
+   "fieldtype": "Table",
+   "label": "Users",
+   "options": "Portal Customer User",
+   "reqd": 1
+  },
+  {
+   "fieldname": "categories_section",
+   "fieldtype": "Section Break",
+   "label": "Categories (optional)"
+  },
+  {
+   "fieldname": "categories",
+   "fieldtype": "Table",
+   "label": "Allowed Categories",
+   "options": "Portal Customer Category",
+   "description": "Leave empty to allow every category Support Hub offers."
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Customer Portal Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  }
+ ]
+}

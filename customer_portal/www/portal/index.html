@@ -6,9 +6,9 @@
 {% block footer %}{% endblock %}
 
 {% block style %}
-<link rel="stylesheet" href="/assets/customer_portal/css/portal.css?v=31">
+<link rel="stylesheet" href="/assets/customer_portal/css/portal.css?v=37">
 <style>:root { --cp-primary: {{ primary_color }}; }</style>
-<link rel="stylesheet" href="/assets/customer_portal/css/zero.css?v=9nL">
+<link rel="stylesheet" href="/assets/customer_portal/css/zero.css?v=9nLcr">
 <link rel="stylesheet" href="/api/method/customer_portal.brand.css">
 {% endblock %}
 
@@ -17,12 +17,12 @@
 	<a class="cp-skip" href="#cp-main">{{ _("Skip to content") }}</a>
 
 	<aside class="cp-sidebar" id="cp-sidebar" aria-label="{{ _('Portal navigation') }}">
-		<div class="cp-brand">
+		<a class="cp-brand" href="/app" title="{{ _('Back to the desk') }}">
 			{% if logo %}
 			<img src="{{ logo }}" alt="" class="cp-logo">
 			{% endif %}
 			<span class="cp-brand-name">{{ title }}</span>
-		</div>
+		</a>
 
 		<nav class="cp-nav">
 			<a href="#/dashboard" class="cp-nav-link is-active" data-view="dashboard">{{ _("Dashboard") }}</a>
@@ -118,5 +118,5 @@ window.cp_config = {
 };
 </script>
 <script>frappe.csrf_token = "{{ csrf_token|e }}";</script>
-<script src="/assets/customer_portal/js/portal.js?v=82"></script>
+<script src="/assets/customer_portal/js/portal.js?v=85"></script>
 {% endblock %}

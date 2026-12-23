@@ -366,3 +366,57 @@ a.cp-btn { text-decoration: none; }
 .th-composer .th-attach .cp-files { order: -1; flex-basis: 100%; margin: 0; }
 .th-composer textarea { box-sizing: border-box; border: 0 !important; scrollbar-width: none; }
 .th-composer textarea:focus { box-shadow: 0 0 0 2px var(--cp-primary); }
+
+a.cp-brand, a.cp-brand:hover { color: inherit; text-decoration: none; }
+
+/* Customers section on the settings page */
+.cp-app .cp-settings .cp-customers { display: flex; flex-direction: column; gap: 16px; padding: 20px; background: var(--z-card); border: 1px solid var(--z-line); border-radius: 10px; }
+.cp-customers h2, .cp-customers p { margin: 0; }
+.cp-customers .cc-form { display: flex; flex-direction: column; gap: 14px; max-width: 720px; padding-top: 16px; border-top: 1px solid var(--z-line); }
+.cp-customers .cc-form h3 { font-size: 16px; margin: 0; }
+.cp-customers .cc-form > label:not(.cp-switch) { display: flex; flex-direction: column; gap: 4px; font-weight: 600; margin: 0; }
+.cp-customers fieldset.cp-field { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.cp-customers fieldset legend { font-size: 14px; font-weight: 600; padding: 0; margin-bottom: 8px; float: none; width: auto; }
+.cp-customers fieldset > .cp-btn { align-self: flex-start; }
+.cp-customers .cp-table { font-size: 14px; }
+.cp-customers .cp-table td:last-child { white-space: nowrap; }
+.cp-customers .cp-table .cp-btn { padding: 4px 10px; margin-inline-end: 6px; font-size: 13px; }
+.cp-customers .cc-user { border: 1px solid var(--z-line); border-radius: 10px; padding: 12px; display: grid; gap: 10px; margin: 0; }
+.cp-customers .cc-user-head { display: flex; gap: 8px; align-items: center; }
+.cp-customers .cc-user-head select { flex: 1; min-width: 0; }
+.cp-customers .cc-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+.cp-customers .cc-details[hidden], .cp-customers .cc-details input[hidden] { display: none; }
+.cp-customers .cc-cats { display: flex; flex-direction: column; gap: 4px; }
+.cp-customers .cp-chips { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.cp-customers .cp-chip { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; font-weight: 400; cursor: pointer; }
+.cp-customers .cc-form .cp-switch { display: flex; align-items: center; gap: 8px; }
+.cp-customers .cp-form-actions, .cp-customers .cc-form .cp-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+/* Settings: connection section lines up, with the long fields on their own row */
+.cp-app .cp-settings .cp-form-section { align-items: start; }
+.cp-app .cp-settings .cp-form-section > .cp-field-row { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; align-items: start; }
+.cp-app .cp-settings .cp-form-section > .cp-field:first-of-type { grid-column: 1 / -1; }
+.cp-app .cp-settings .cp-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; position: sticky; bottom: 0; padding: 12px 0; background: var(--z-bg, inherit); }
+
+/* Sending status under a form button */
+.cp-status { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(128,128,128,.4); }
+.cp-status[hidden] { display: none; }
+.cp-status--busy { border-color: #2563eb; }
+.cp-status--ok { border-color: #1f9d55; color: #1f9d55; }
+.cp-status--bad { border-color: #d64545; color: #d64545; }
+.cp-bar { height: 6px; border-radius: 999px; background: rgba(128,128,128,.25); overflow: hidden; position: relative; }
+.cp-bar[hidden] { display: none; }
+.cp-bar i { position: absolute; inset-block: 0; width: 40%; border-radius: 999px; background: #2563eb; animation: cp-slide 1.1s ease-in-out infinite; }
+@keyframes cp-slide { 0% { inset-inline-start: -40%; } 100% { inset-inline-start: 100%; } }
+@media (prefers-reduced-motion: reduce) { .cp-bar i { animation: none; width: 100%; opacity: .6; } }
+
+/* Public "Send a request" page */
+.cp-guest { min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: 32px 16px; background: #f3f4f6; }
+.cp-guest-card { width: 100%; max-width: 620px; background: #fff; border-radius: 14px; padding: 28px; box-shadow: 0 4px 24px rgba(15,23,42,.08); display: flex; flex-direction: column; gap: 14px; }
+.cp-guest-head h1 { margin: 6px 0 0; font-size: 1.5rem; }
+.cp-guest-head .cp-logo { max-height: 44px; }
+.cp-guest .cp-form { display: flex; flex-direction: column; gap: 12px; }
+.cp-guest .cp-field { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.cp-guest .cp-field input, .cp-guest .cp-field select, .cp-guest .cp-field textarea { width: 100%; padding: 9px 10px; border: 1px solid #d1d5db; border-radius: 8px; font: inherit; }
+.cp-guest .cp-field-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.cp-guest .cp-field-row .cp-field { min-width: 200px; }

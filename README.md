@@ -29,7 +29,7 @@ vendor side where the customer never receives it.
 - Frappe Framework v15
 - Python 3.10+
 - Network access from the customer server to the Support Hub HTTPS endpoint
-- A tenant ID and shared secret issued by the Support Hub administrator
+- An API key and secret issued by the Support Hub administrator
 
 ERPNext is **not** required by this app.
 
@@ -57,15 +57,23 @@ the remote connection before exposing the entry point to customers. Assign the
 |---|---|
 | Enable Portal | Master switch |
 | Portal Title / Logo / Primary Color | Branding |
-| Support API URL | `https://support.example.com` |
-| Tenant ID | Issued by the vendor |
-| Shared Secret | 32+ characters, issued by the vendor |
+| Hub URL | `https://support.example.com` |
+| API Key | Issued by the vendor |
+| API Secret | 32+ characters, issued by the vendor |
 | Request Timeout | 5–120 seconds |
 | Verify TLS Certificate | Keep enabled in production |
 | Widget | Position, greeting, enable/disable |
 | Uploads | Max size, allowed extensions |
 
 The portal is served at `/portal`.
+
+### Customers and who can open tickets
+
+Create a **Portal Customer** in Desk for each customer company. List the users who may
+open tickets for it, and optionally the Support Hub categories it may use (empty means
+all). A user who is not listed on an enabled customer cannot create a ticket, the
+customer name on a ticket comes from this record, and a user can belong to only one
+enabled customer.
 
 ## Security model
 

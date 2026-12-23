@@ -26,22 +26,22 @@ class CustomerPortalSettings(Document):
 
 		if connected and not (url and self.tenant_id and secret):
 			frappe.throw(
-				_("Support API URL, Tenant ID and Shared Secret must be configured together.")
+				_("Hub URL, API Key and API Secret must be configured together.")
 			)
 
 		if url and not (url.startswith("https://") or url.startswith("http://")):
-			frappe.throw(_("Support API URL must be an absolute HTTP(S) URL."))
+			frappe.throw(_("Hub URL must be an absolute HTTP(S) URL."))
 
 		# Plain HTTP to this same machine never crosses a network, so it is safe for local testing.
 		local = urlparse(url).hostname in ("127.0.0.1", "localhost")
 		if url and not url.startswith("https://") and not (local or frappe.conf.developer_mode):
-			frappe.throw(_("Support API URL must use HTTPS outside developer mode."))
+			frappe.throw(_("Hub URL must use HTTPS outside developer mode."))
 
 		if self.tenant_id and not TENANT_RE.match(self.tenant_id):
-			frappe.throw(_("Tenant ID must be 3-41 lowercase letters, digits or hyphens."))
+			frappe.throw(_("API Key must be 3-41 lowercase letters, digits or hyphens."))
 
-		if secret and len(secret) < 32:
-			frappe.throw(_("Shared secret must be at least 32 characters."))
+		if secret and len(secret) < 15:
+			frappe.throw(_("API Secret must be at least 15 characters."))
 
 		if not (5 <= int(self.request_timeout or 0) <= 120):
 			frappe.throw(_("Request timeout must be between 5 and 120 seconds."))

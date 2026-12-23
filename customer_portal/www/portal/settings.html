@@ -5,8 +5,8 @@
 {% block footer %}{% endblock %}
 
 {% block style %}
-<link rel="stylesheet" href="/assets/customer_portal/css/portal.css">
-<link rel="stylesheet" href="/assets/customer_portal/css/zero.css?v=9nL">
+<link rel="stylesheet" href="/assets/customer_portal/css/portal.css?v=37">
+<link rel="stylesheet" href="/assets/customer_portal/css/zero.css?v=9nLcr">
 <link rel="stylesheet" href="/api/method/customer_portal.brand.css">
 {% endblock %}
 
@@ -25,6 +25,48 @@
 		<div class="cp-alert" id="cp-settings-alert" role="alert" hidden></div>
 
 		<form id="cp-settings-form" class="cp-form" autocomplete="off">
+			<section class="cp-form-section">
+				<h2>{{ _("Connect to Support Hub") }}</h2>
+				<p class="cp-muted">{{ _("Enter the Support Hub site address and the API key and API secret of its service user (Support Hub: User, API Access, Generate Keys, or Show key & secret in its Setup page). To let Support Hub call this site back, create an API key and secret for a user here with the Customer Portal Admin role and enter them in Support Hub.") }}</p>
+				<label class="cp-field">
+					<span>{{ _("Hub URL") }}</span>
+					<input type="url" name="support_api_url" id="support_api_url" placeholder="https://support.example.com">
+				</label>
+				<div class="cp-field-row">
+					<label class="cp-field">
+						<span>{{ _("API Key") }}</span>
+						<input type="text" name="tenant_id" id="tenant_id" maxlength="41">
+					</label>
+					<label class="cp-field">
+						<span>{{ _("API Secret") }}</span>
+						<input type="password" name="shared_secret" id="shared_secret" autocomplete="off" data-lpignore="true" minlength="15">
+						<small id="cp-secret-state" class="cp-hint"></small>
+					</label>
+				</div>
+				<div class="cp-field-row">
+					<label class="cp-field">
+						<span>{{ _("Request timeout (seconds)") }}</span>
+						<input type="number" name="request_timeout" id="request_timeout" min="5" max="120">
+					</label>
+					<label class="cp-field">
+						<span>{{ _("Max upload (MB)") }}</span>
+						<input type="number" name="max_upload_mb" id="max_upload_mb" min="1" max="100">
+					</label>
+					<label class="cp-switch cp-switch--inline">
+						<input type="checkbox" name="verify_ssl" id="verify_ssl">
+						<span>{{ _("Verify TLS certificate") }}</span>
+					</label>
+				</div>
+			</section>
+			<section class="cp-form-section">
+				<h2>{{ _("Guest requests") }}</h2>
+				<p class="cp-muted">{{ _("Let a customer send a request without an account. They only fill in the problem, and cannot see anything else.") }}</p>
+				<label class="cp-switch">
+					<input type="checkbox" name="allow_guest_requests" id="allow_guest_requests">
+					<span>{{ _("Allow guests to send requests") }}</span>
+				</label>
+				<p class="cp-hint">{{ _("Share this link:") }} <a href="/portal/ticket" target="_blank" id="guest-link">/portal/ticket</a></p>
+			</section>
 			<section class="cp-form-section">
 				<h2>{{ _("Support icon") }}</h2>
 				<p class="cp-muted">{{ _("The support icon is hidden on the portal until you enable it here.") }}</p>
@@ -73,46 +115,12 @@
 				</label>
 			</section>
 
-			<section class="cp-form-section">
-				<h2>{{ _("Remote Support Hub") }}</h2>
-				<p class="cp-muted">{{ _("The tenant secret is write-only. Leave it blank to keep the current secret.") }}</p>
-				<label class="cp-field">
-					<span>{{ _("Support API URL") }}</span>
-					<input type="url" name="support_api_url" id="support_api_url" placeholder="https://support.example.com">
-				</label>
-				<div class="cp-field-row">
-					<label class="cp-field">
-						<span>{{ _("Tenant ID") }}</span>
-						<input type="text" name="tenant_id" id="tenant_id" maxlength="41">
-					</label>
-					<label class="cp-field">
-						<span>{{ _("Shared secret") }}</span>
-						<input type="password" name="shared_secret" id="shared_secret" autocomplete="new-password" minlength="32">
-						<small id="cp-secret-state" class="cp-hint"></small>
-					</label>
-				</div>
-				<div class="cp-field-row">
-					<label class="cp-field">
-						<span>{{ _("Request timeout (seconds)") }}</span>
-						<input type="number" name="request_timeout" id="request_timeout" min="5" max="120">
-					</label>
-					<label class="cp-field">
-						<span>{{ _("Max upload (MB)") }}</span>
-						<input type="number" name="max_upload_mb" id="max_upload_mb" min="1" max="100">
-					</label>
-					<label class="cp-switch cp-switch--inline">
-						<input type="checkbox" name="verify_ssl" id="verify_ssl">
-						<span>{{ _("Verify TLS certificate") }}</span>
-					</label>
-				</div>
-			</section>
+
 
 			<section class="cp-form-section">
 				<h2>{{ _("Availability") }}</h2>
-				<label class="cp-switch">
-					<input type="checkbox" name="enabled" id="enabled">
-					<span>{{ _("Enable the customer portal") }}</span>
-				</label>
+				<p class="cp-muted">{{ _("Support switches this portal on or off. It cannot be changed here.") }}</p>
+				<p><strong id="cp-availability">…</strong></p>
 			</section>
 
 			<div class="cp-form-actions">
@@ -121,11 +129,25 @@
 				<span class="cp-hint" id="cp-save-state" aria-live="polite"></span>
 			</div>
 		</form>
+
+		<section class="cp-customers" id="cp-customers">
+			<h2>{{ _("Users who can open tickets") }}</h2>
+			<p class="cp-muted">{{ _("Only the users listed here can open tickets from this portal. Pick an existing user, or add a new one, and choose the categories each may use.") }}</p>
+			<div class="cp-alert" id="cp-customers-alert" role="alert" hidden></div>
+			<form id="cp-customer-form" class="cc-form" autocomplete="off">
+				<div id="cc_users"></div>
+				<button type="button" class="cp-btn" id="cc_add_user">{{ _("Add a user") }}</button>
+				<div class="cp-form-actions">
+					<button type="submit" class="cp-btn cp-btn--primary" id="cc_save">{{ _("Save users") }}</button>
+					<span class="cp-hint" id="cc_state" aria-live="polite"></span>
+				</div>
+			</form>
+		</section>
 	</main>
 </div>
 {% endblock %}
 
 {% block script %}
 <script>frappe.csrf_token = "{{ csrf_token|e }}";</script>
-<script src="/assets/customer_portal/js/settings.js"></script>
+<script src="/assets/customer_portal/js/settings.js?v=13"></script>
 {% endblock %}

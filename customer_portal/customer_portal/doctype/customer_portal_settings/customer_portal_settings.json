@@ -18,6 +18,8 @@
   "column_break_connection",
   "request_timeout",
   "verify_ssl",
+  "guest_section",
+  "allow_guest_requests",
   "widget_section",
   "widget_enabled",
   "widget_position",
@@ -41,7 +43,9 @@
    "default": "1",
    "fieldname": "enabled",
    "fieldtype": "Check",
-   "label": "Enable Portal"
+   "label": "Enable Portal",
+   "read_only": 1,
+   "description": "Switched on and off from Support Hub."
   },
   {
    "default": "Customer Portal",
@@ -81,19 +85,19 @@
    "description": "Base HTTPS URL of the vendor-side Support Hub site.",
    "fieldname": "support_api_url",
    "fieldtype": "Data",
-   "label": "Support API URL"
+   "label": "Hub URL"
   },
   {
-   "description": "Tenant identifier issued by the Support Hub administrator.",
+   "description": "API key issued by the Support Hub administrator.",
    "fieldname": "tenant_id",
    "fieldtype": "Data",
-   "label": "Tenant ID"
+   "label": "API Key"
   },
   {
    "description": "Used to sign every request. Minimum 32 characters. Rotate via the Support Hub administrator.",
    "fieldname": "shared_secret",
    "fieldtype": "Password",
-   "label": "Shared Secret"
+   "label": "API Secret"
   },
   {
    "fieldname": "column_break_connection",
@@ -110,6 +114,18 @@
    "fieldname": "verify_ssl",
    "fieldtype": "Check",
    "label": "Verify TLS Certificate"
+  },
+  {
+   "fieldname": "guest_section",
+   "fieldtype": "Section Break",
+   "label": "Guest requests"
+  },
+  {
+   "default": "0",
+   "description": "Anyone with the link /portal/ticket can send a request without an account. They cannot see any request afterwards.",
+   "fieldname": "allow_guest_requests",
+   "fieldtype": "Check",
+   "label": "Allow guests to send requests"
   },
   {
    "fieldname": "widget_section",

@@ -118,3 +118,37 @@ html .cp-app .th-bubble::before { border: 0; }
 .cp-app .cp-settings input[type=color] { padding: 4px; }
 /* The portal shows the logo from its settings through the rule above, not the template image. */
 .cp-app .cp-brand .cp-logo { display: none; }
+
+/* Chat: mine on one side, theirs on the other, small bubbles that fit their text. */
+.cp-app { --chat-out: #dcecff; --chat-out-line: #c5dcfa; }
+@media (prefers-color-scheme: dark) { html .cp-app { --chat-out: #1e3a5f; --chat-out-line: #2a4d7a; } }
+html .cp-app .th-chat .th-head { gap: 10px; padding: 10px 16px; }
+html .cp-app .th-chat .th-avatar { width: 36px; height: 36px; font-size: 14px; border: 0; }
+html .cp-app .th-chat .th-messages { gap: 6px; padding: 16px; background: var(--z-soft); scrollbar-width: thin; scrollbar-color: var(--z-line) transparent; }
+html .cp-app .th-chat .th-day { align-self: center; margin: 8px 0 4px; padding: 2px 10px; font-size: 12px; }
+html .cp-app .th-chat .th-bubble { flex: none; flex-direction: row; flex-wrap: wrap; align-items: flex-end; column-gap: 8px; row-gap: 2px; width: fit-content; max-width: min(75%, 520px); margin: 0; padding: 7px 12px 5px; border-radius: 12px; }
+html .cp-app .th-chat .th-bubble::before { display: none; }
+html .cp-app .th-chat .th-bubble > :is(.th-name, .th-text, .th-file) { flex: 0 0 100%; min-width: 0; }
+html .cp-app .th-chat .th-bubble--in { align-self: flex-start; background: var(--z-card); border: 1px solid var(--z-line); border-end-start-radius: 4px; }
+html .cp-app .th-chat .th-bubble--out { align-self: flex-end; background: var(--chat-out); border: 1px solid var(--chat-out-line); border-end-end-radius: 4px; }
+html .cp-app .th-chat .th-bubble--out .th-name { display: none; }
+html .cp-app .th-chat .th-bubble--note { align-self: flex-end; background: var(--z-note); border: 1px dashed #d9a100; }
+html .cp-app .th-chat .th-name { font-size: 12px; color: var(--z-link); }
+html .cp-app .th-chat .th-text { font-size: 15px; line-height: 1.5; color: var(--z-ink); }
+html .cp-app .th-chat .th-time { margin-inline-start: auto; font-size: 11px; color: var(--z-muted); }
+html .cp-app .th-chat .th-tick { align-self: flex-end; margin: 0; font-size: 11px; font-weight: 600; color: var(--z-muted); }
+html .cp-app .th-chat .th-tick.is-seen { color: var(--z-link); }
+/* Pictures with transparent parts need a white sheet behind them, in dark mode too. */
+html .cp-app .th-chat .th-file img { background: #fff; padding: 4px; max-width: 100%; max-height: 220px; border-radius: 8px; margin-top: 2px; }
+html .cp-app .th-chat .th-composer { padding: 10px 12px; }
+html .cp-app .th-chat .th-composer textarea { min-height: 44px; margin: 0; padding: 10px 16px; border-radius: 22px; }
+html .cp-app .th-chat .th-send { width: 44px; height: 44px; border-radius: 50%; margin: 0; }
+html .cp-app .th-chat :is(.th-attach .cp-drop, .th-attach-button) { width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 0; background: transparent; display: grid; place-items: center; color: var(--z-muted); }
+html .cp-app .th-chat :is(.th-attach .cp-drop, .th-attach-button):hover { background: var(--z-soft); }
+html .cp-app .th-chat .th-attach-button[hidden] { display: none; }
+/* One paperclip only: the emoji from the page script stays hidden, the drawn icon remains. */
+html .cp-app .th-chat .th-attach .cp-drop-icon { font-size: 0; line-height: 0; }
+html .cp-app .cp-form.th-composer { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; max-width: none; }
+html .cp-app .cp-form.th-composer .cp-field { flex: 1; min-width: 0; margin: 0; }
+@media (max-width: 600px) { html .cp-app .th-chat .th-bubble { max-width: 88%; } html .cp-app .th-chat .th-messages { padding: 10px; } }
+html .cp-app .th-chat .th-composer .th-send { border-radius: 50% !important; }

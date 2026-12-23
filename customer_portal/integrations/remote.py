@@ -5,14 +5,12 @@ Support Hub app, and it refuses to run without a configured tenant.
 """
 
 import json
-import time
-import uuid
 
 import frappe
 import requests
 from frappe import _
 
-from customer_portal.integrations.signing import API_VERSION, body_hash, canonical_string, sign
+API_VERSION = "1"
 
 REQUEST_PATH = "/api/method/support_hub.support_hub.portal_api.{method}"
 
@@ -50,6 +48,24 @@ def _settings():
 	return settings, secret
 
 
+def _reachable(url):
+	"""(url, extra_headers). A site name this machine cannot look up (such as zoma.local, which only your
+	browser's computer knows) is reached on 127.0.0.1 instead, with the name sent as the Host header."""
+	import socket
+	from urllib.parse import urlsplit, urlunsplit
+
+	parts = urlsplit(url)
+	host = parts.hostname or ""
+	try:
+		socket.getaddrinfo(host, parts.port or (443 if parts.scheme == "https" else 80))
+		return url, {}
+	except OSError:
+		if parts.scheme != "http":
+			return url, {}
+	netloc = "127.0.0.1" + (f":{parts.port}" if parts.port else "")
+	return urlunsplit(parts._replace(netloc=netloc)), {"Host": parts.netloc}
+
+
 def call(method, payload=None, user=None, timeout=None):
 	"""Call one Support Hub portal method and return its envelope.
 
@@ -61,26 +77,18 @@ def call(method, payload=None, user=None, timeout=None):
 	user = user or frappe.session.user
 
 	body = json.dumps(payload, separators=(",", ":"), sort_keys=True).encode("utf-8")
-	timestamp = str(int(time.time()))
-	nonce = uuid.uuid4().hex
-	digest = body_hash(body)
-	canonical = canonical_string(
-		settings.tenant_id, timestamp, nonce, method, digest, user
-	)
 
+	# ERPNext-style API access: the hub's API key and secret, sent as a token.
 	headers = {
 		"Accept": "application/json",
 		"Content-Type": "application/json",
 		"X-CP-Version": API_VERSION,
-		"X-CP-Tenant": settings.tenant_id,
-		"X-CP-Timestamp": timestamp,
-		"X-CP-Nonce": nonce,
 		"X-CP-User": user,
-		"X-CP-Body-SHA256": digest,
-		"X-CP-Signature": sign(secret, canonical),
+		"Authorization": f"token {settings.tenant_id}:{secret}",
 	}
 
-	url = settings.support_api_url.rstrip("/") + REQUEST_PATH.format(method=method)
+	url, extra = _reachable(settings.support_api_url.rstrip("/") + REQUEST_PATH.format(method=method))
+	headers.update(extra)
 
 	try:
 		response = requests.post(
@@ -103,6 +111,13 @@ def call(method, payload=None, user=None, timeout=None):
 			_("The support service is unavailable. Please try again later."),
 			502,
 			retryable=True,
+		)
+
+	if response.status_code in (401, 403):
+		raise RemoteError(
+			"service_unavailable",
+			_("Support Hub did not accept this portal's API key and secret. Ask your administrator to check them."),
+			502,
 		)
 
 	if response.status_code >= 500:

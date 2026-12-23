@@ -146,18 +146,40 @@
 		return data;
 	}
 
-	/* Disable the control while a write is running so it cannot be sent twice. */
+	/* The status line under a form's button: a loading bar while sending, then the result. */
+	function setStatus(control, state, text) {
+		var box = control && control.form && control.form.querySelector(".cp-status");
+		if (!box) return;
+		box.hidden = !state;
+		box.className = "cp-status" + (state ? " cp-status--" + state : "");
+		box.querySelector(".cp-bar").hidden = state !== "busy";
+		box.querySelector(".cp-status-text").textContent = text || "";
+		if (state && state !== "busy") box.scrollIntoView({ block: "nearest" });
+	}
+
+	/* Disable the control while a write is running so it cannot be sent twice.
+	 * A form shows a loading bar, then success or failure. On failure nothing the user typed is cleared. */
 	function run(control, promise, done) {
 		flash("cp-alert", "");
 		notify("");
+		var label = control && control.type === "submit" ? control.textContent : null;
 		if (control) control.disabled = true;
+		if (label) control.textContent = "Sending…";
+		setStatus(control, "busy", "Sending, please wait…");
+		function restore() {
+			if (control) control.disabled = false;
+			if (label) control.textContent = label;
+		}
 		promise.then(
 			function (data) {
-				if (control) control.disabled = false;
+				restore();
+				setStatus(control, "ok", "Done.");
 				if (done) done(data);
 			},
 			function (err) {
-				if (control) control.disabled = false;
+				restore();
+				var message = (err && err.message) || "Something went wrong.";
+				setStatus(control, "bad", "Not sent: " + message + " What you typed is still here. Fix it if needed and press the button again.");
 				showError(err);
 			}
 		);
@@ -165,7 +187,11 @@
 
 	function form(fields, submitLabel, onSubmit) {
 		var submit = el("button", { type: "submit", class: "cp-btn cp-btn--primary", text: submitLabel });
-		var node = el("form", { class: "cp-form cp-form-section" }, fields.concat([el("div", {}, [submit])]));
+		var status = el("div", { class: "cp-status", role: "status", "aria-live": "polite", hidden: true }, [
+			el("div", { class: "cp-bar" }, [el("i")]),
+			el("span", { class: "cp-status-text" })
+		]);
+		var node = el("form", { class: "cp-form cp-form-section" }, fields.concat([el("div", {}, [submit]), status]));
 		node.addEventListener("submit", function (event) {
 			event.preventDefault();
 			onSubmit(values(node), submit);
@@ -506,6 +532,7 @@
 			subject.querySelector("input").maxLength = 200;
 			var customer = field("Customer name", "customer_name", "text", boot.organisation || (boot.customer || {}).customer_name || "");
 			customer.querySelector("input").required = true;
+			customer.querySelector("input").readOnly = true; // set from the Portal Customer record
 			customer.querySelector("input").maxLength = 140;
 
 			var description = field("Description", "description", "textarea");
@@ -526,12 +553,15 @@
 					return uploadAll(created.name, picked).then(function (problems) { return { name: created.name, problems: problems }; });
 				});
 				run(control, send, function (result) {
-					location.hash = "#/request/" + encodeURIComponent(result.name);
-					// Shown after the new page has drawn, which clears old messages.
+					setStatus(control, "ok", "Your request " + result.name + " was sent. Opening it…");
 					setTimeout(function () {
-						notify("Your request was sent.");
-						flash("cp-alert", result.problems);
-					}, 600);
+						location.hash = "#/request/" + encodeURIComponent(result.name);
+						// Shown after the new page has drawn, which clears old messages.
+						setTimeout(function () {
+							notify("Your request was sent.");
+							flash("cp-alert", result.problems);
+						}, 600);
+					}, 900);
 				});
 			});
 			submit = node.querySelector("[type=submit]");

@@ -1,0 +1,51 @@
+{% extends "templates/base.html" %}
+
+{% block title %}{{ _("Send a request") }} - {{ title }}{% endblock %}
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block style %}
+<link rel="stylesheet" href="/assets/customer_portal/css/portal.css?v=37">
+<style>:root { --cp-primary: {{ primary_color }}; }</style>
+{% endblock %}
+
+{% block content %}
+<main class="cp-guest" dir="{{ 'rtl' if is_rtl else 'ltr' }}">
+	<div class="cp-guest-card">
+		<header class="cp-guest-head">
+			{% if logo %}<img src="{{ logo }}" alt="" class="cp-logo">{% endif %}
+			<h1>{{ _("Send a request") }}</h1>
+			<p class="cp-muted" id="g-for">{{ title }}</p>
+		</header>
+
+		{% if not available %}
+		<p class="cp-status cp-status--bad">{{ _("Sending a request without an account is not available right now.") }}</p>
+		<p><a class="cp-btn" href="/login?redirect-to=/portal">{{ _("Log in") }}</a></p>
+		{% else %}
+		<p class="cp-muted">{{ _("Tell us what is wrong. We already know which company you are with, so there is nothing else to look up.") }}</p>
+		<div id="g-load" class="cp-status cp-status--busy"><span class="cp-bar"><i></i></span><span>{{ _("Loading…") }}</span></div>
+
+		<form id="g-form" class="cp-form" hidden novalidate>
+			<div class="cp-field-row">
+				<label class="cp-field"><span>{{ _("Your name") }}</span><input name="name" autocomplete="name" maxlength="140" required></label>
+				<label class="cp-field"><span>{{ _("Your phone") }}</span><input name="phone" type="tel" autocomplete="tel" maxlength="24" required></label>
+			</div>
+			<label class="cp-field"><span>{{ _("Your email (we reply here)") }}</span><input name="email" type="email" autocomplete="email" maxlength="140" required></label>
+			<label class="cp-field"><span>{{ _("Category") }}</span><select name="request_type" required></select></label>
+			<label class="cp-field"><span>{{ _("Subject") }}</span><input name="subject" maxlength="200" required></label>
+			<label class="cp-field"><span>{{ _("What happened?") }}</span><textarea name="description" rows="6" maxlength="10000" required></textarea></label>
+			<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;opacity:0">
+			<button class="cp-btn cp-btn--primary" type="submit">{{ _("Send request") }}</button>
+			<div class="cp-status" id="g-status" hidden></div>
+		</form>
+
+		<div id="g-done" hidden>
+			<p class="cp-status cp-status--ok" id="g-done-text"></p>
+			<button class="cp-btn" type="button" id="g-again">{{ _("Send another request") }}</button>
+		</div>
+		{% endif %}
+	</div>
+</main>
+<script>window.CP_GUEST = {{ {"prefill": prefill} | tojson }};</script>
+<script src="/assets/customer_portal/js/guest.js?v=1"></script>
+{% endblock %}

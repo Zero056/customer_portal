@@ -16,7 +16,8 @@ class SettingsSurfaceTests(unittest.TestCase):
 			self.assertIn(field, settings.SAFE_FIELDS)
 
 	def test_checkbox_and_int_fields_are_declared(self):
-		self.assertTrue(settings.CHECK_FIELDS.issubset(set(settings.WRITABLE_FIELDS)))
+		self.assertTrue((settings.CHECK_FIELDS - {"enabled"}).issubset(set(settings.WRITABLE_FIELDS)))
+		self.assertNotIn("enabled", settings.WRITABLE_FIELDS)
 		self.assertTrue(settings.INT_FIELDS.issubset(set(settings.WRITABLE_FIELDS)))
 
 	def test_no_arbitrary_fields_are_writable(self):

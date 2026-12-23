@@ -12,6 +12,7 @@ import frappe
 from frappe import _
 from frappe.rate_limiter import rate_limit
 
+from customer_portal import customers
 from customer_portal.api.allowlist import ALLOWED_METHODS
 from customer_portal.integrations.remote import RemoteError, call as remote_call
 
@@ -49,19 +50,36 @@ def call(method, payload=None):
 	if not isinstance(payload, dict):
 		return _fail("validation_failed", _("Invalid request payload."), 400)
 
+	customer = customers.for_user(user)
+	allowed = customers.allowed_categories(customer, user) if customer else set()
+	# A portal admin (Administrator, System Manager, Customer Portal Admin) can work on this site without being linked.
+	is_admin = bool(set(frappe.get_roles(user)) & {"System Manager", "Customer Portal Admin"})
+
+	if method in ("create_request", "get_request_type"):
+		if not customer and not is_admin:
+			return _fail("forbidden", _("Your account is not linked to a customer. Ask your administrator."), 403)
+		chosen = str(payload.get("request_type") or "").strip()
+		if allowed and chosen not in allowed:
+			return _fail("forbidden", _("Your account cannot use this category."), 403)
+
 	if method == "create_request":
-		name = str(payload.get("customer_name") or "").strip()
-		if not name:
-			return _fail("validation_failed", _("Customer name is required."), 400)
 		account = frappe.db.get_value(
 			"User", user, ["full_name", "email", "mobile_no", "phone"], as_dict=True
 		) or {}
+		# The customer name comes from the Portal Customer record, never from the browser.
+		if customer:
+			customer_name = customer.customer_name
+		else:
+			from customer_portal.api.customers import _hub_customer_name
+
+			customer_name = _hub_customer_name()
 		payload = dict(
-			payload, customer_name=name, site=frappe.utils.get_url(),
+			payload, customer_name=customer_name, site=frappe.utils.get_url(),
 			sender={
 				"name": account.get("full_name") or user,
 				"email": account.get("email") or user,
-				"phone": account.get("mobile_no") or account.get("phone") or "",
+				"phone": next((u.phone for u in (customer.users if customer else []) if u.user == user), None)
+				or account.get("mobile_no") or account.get("phone") or "",
 			},
 		)
 
@@ -74,7 +92,8 @@ def call(method, payload=None):
 		return _fail("payload_too_large", _("The request is too large."), 413)
 
 	try:
-		return remote_call(method, payload, user=user)
+		envelope = remote_call(method, payload, user=user)
+		return _shape(method, envelope, customer, allowed)
 	except RemoteError as exc:
 		return _fail(exc.code, exc.message, exc.http_status, exc.retryable)
 	except Exception:
@@ -85,6 +104,19 @@ def call(method, payload=None):
 			502,
 			retryable=True,
 		)
+
+
+def _shape(method, envelope, customer, allowed):
+	"""Show this customer's own name and only the categories it may use."""
+	data = envelope.get("data")
+	if method == "list_request_types" and allowed:
+		rows = data.get("items") if isinstance(data, dict) else data
+		rows = [r for r in rows or [] if r.get("name") in allowed or r.get("title") in allowed]
+		envelope["data"] = {"items": rows} if isinstance(data, dict) else rows
+	elif method == "bootstrap" and customer and isinstance(data, dict):
+		data["organisation"] = customer.customer_name
+		data["customer"] = dict(data.get("customer") or {}, customer_name=customer.customer_name)
+	return envelope
 
 
 def _remote(method, payload, timeout=None):

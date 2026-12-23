@@ -1,0 +1,65 @@
+{
+ "actions": [],
+ "creation": "2026-12-13 10:00:00.000000",
+ "modified": "2026-12-13 10:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "engine": "InnoDB",
+ "doctype": "DocType",
+ "module": "Customer Portal",
+ "links": [],
+ "states": [],
+ "name": "Portal Customer User",
+ "istable": 1,
+ "editable_grid": 1,
+ "field_order": [
+  "user",
+  "full_name",
+  "email",
+  "phone",
+  "categories"
+ ],
+ "fields": [
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "full_name",
+   "fieldtype": "Data",
+   "label": "Name",
+   "fetch_from": "user.full_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "options": "Email",
+   "fetch_from": "user.email",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone",
+   "options": "Phone",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Filled from the user's mobile number when empty."
+  },
+  {
+   "fieldname": "categories",
+   "fieldtype": "Small Text",
+   "label": "Categories",
+   "description": "Support Hub categories this user may use, one per line. Empty means all."
+  }
+ ],
+ "permissions": []
+}

@@ -21,15 +21,17 @@ SAFE_FIELDS = (
 	"request_timeout",
 	"verify_ssl",
 	"widget_enabled",
+	"allow_guest_requests",
 	"widget_position",
 	"widget_greeting",
 	"max_upload_mb",
 	"allowed_file_extensions",
 )
 
-WRITABLE_FIELDS = SAFE_FIELDS
+# "enabled" is shown but never written here: Support Hub switches the portal on and off.
+WRITABLE_FIELDS = tuple(f for f in SAFE_FIELDS if f != "enabled")
 
-CHECK_FIELDS = {"enabled", "verify_ssl", "widget_enabled"}
+CHECK_FIELDS = {"enabled", "verify_ssl", "widget_enabled", "allow_guest_requests"}
 INT_FIELDS = {"request_timeout", "max_upload_mb"}
 
 
